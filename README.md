@@ -6,7 +6,7 @@ kept up to date by Arch and downloaded from Arch's mirrors. This repository says
 the store shows, in which category, what the home page features, and adds Dot's own short notes.
 
 A workflow turns it into one file, `catalog.json` (about 90 KB), plus the icons, published as the
-[`catalog` release](https://github.com/dot-linux/store/releases/tag/catalog). The store downloads
+[`catalog` release](https://github.com/dot-linux-apps/store/releases/tag/catalog). The store downloads
 that file; installing and updating go through `dot-update`, like the rest of the system.
 
 ## Layout
