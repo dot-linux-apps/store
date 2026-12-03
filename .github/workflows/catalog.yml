@@ -1,0 +1,40 @@
+name: Catalog
+
+# Manual only. Builds catalog.json from apps/, categories.toml, home.toml and Arch's data of
+# the day; with `publish`, replaces the files of the `catalog` release that the store reads.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish catalog.json and the icons as the catalog release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Test and build in an Arch container
+        run: docker run --rm -v "$PWD:/work" -w /work archlinux:latest bash tools/ci-build.sh
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catalog
+          path: out/
+
+      - name: Publish the catalog release
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view catalog >/dev/null 2>&1 || gh release create catalog --latest=false \
+            --title "Store catalogue" --notes "catalog.json and the icons read by the Dot Store; made by the Catalog workflow."
+          gh release upload catalog out/catalog.json out/icon-*.png --clobber

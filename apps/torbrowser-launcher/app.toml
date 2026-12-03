@@ -1,0 +1,3 @@
+package = "torbrowser-launcher"
+category = "utilities"
+component = "org.torproject.torbrowser-launcher"

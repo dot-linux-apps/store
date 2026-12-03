@@ -1,0 +1,3 @@
+package = "code"
+category = "develop"
+name = { en = "Code - OSS" }

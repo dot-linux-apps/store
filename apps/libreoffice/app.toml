@@ -1,0 +1,4 @@
+package = "libreoffice-fresh"
+category = "work"
+component = "libreoffice-startcenter.desktop"
+name = { en = "LibreOffice" }

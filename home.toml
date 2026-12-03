@@ -1,0 +1,27 @@
+# The Discover page of the store: the large cards first, then the rows, in this order.
+
+[[featured]]
+app = "kdenlive"
+title = { en = "Cut your first film on Dot", id = "Edit film pertamamu di Dot" }
+text = { en = "Kdenlive edits video on a timeline with titles, effects and colour correction, and shares the system's libraries, so nothing extra comes with it.", id = "Kdenlive mengedit video di timeline dengan judul, efek, dan koreksi warna, dan memakai library sistem, jadi tidak ada tambahan yang ikut terpasang." }
+
+[[featured]]
+app = "libreoffice"
+title = { en = "The office, ready for work", id = "Kantor, siap untuk kerja" }
+text = { en = "Documents, spreadsheets and slides that open the files of other office suites.", id = "Dokumen, spreadsheet, dan presentasi yang bisa membuka berkas dari aplikasi kantor lain." }
+
+[[row]]
+title = { en = "Photo & video", id = "Foto & video" }
+apps = ["gimp", "darktable", "krita", "inkscape", "kdenlive", "obs-studio"]
+
+[[row]]
+title = { en = "Essentials for work", id = "Penting untuk kerja" }
+apps = ["libreoffice", "firefox", "thunderbird", "xournalpp", "nextcloud-client", "keepassxc"]
+
+[[row]]
+title = { en = "For developers", id = "Untuk developer" }
+apps = ["code", "zed", "godot", "meld", "dbeaver", "neovim"]
+
+[[row]]
+title = { en = "Games", id = "Game" }
+apps = ["steam", "lutris", "prismlauncher", "supertuxkart", "0ad", "luanti"]

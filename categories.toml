@@ -1,0 +1,25 @@
+# The categories of the store's sidebar, in this order. Each app names one of them.
+
+[[category]]
+id = "create"
+name = { en = "Create", id = "Kreasi" }
+
+[[category]]
+id = "work"
+name = { en = "Work", id = "Kerja" }
+
+[[category]]
+id = "play"
+name = { en = "Play", id = "Main" }
+
+[[category]]
+id = "develop"
+name = { en = "Develop", id = "Pengembangan" }
+
+[[category]]
+id = "connect"
+name = { en = "Connect", id = "Komunikasi" }
+
+[[category]]
+id = "utilities"
+name = { en = "Utilities", id = "Utilitas" }

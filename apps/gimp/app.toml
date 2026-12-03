@@ -1,0 +1,4 @@
+package = "gimp"
+category = "create"
+name = { en = "GIMP" }
+note = { en = "For retouching photos and making images for the web. For raw photos from a camera, try Darktable.", id = "Untuk merapikan foto dan membuat gambar untuk web. Untuk foto RAW dari kamera, coba Darktable." }

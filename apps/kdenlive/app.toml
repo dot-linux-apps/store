@@ -1,0 +1,3 @@
+package = "kdenlive"
+category = "create"
+note = { en = "A good first video editor: a timeline with titles, effects and colour correction.", id = "Editor video yang pas untuk mulai: timeline dengan judul, efek, dan koreksi warna." }

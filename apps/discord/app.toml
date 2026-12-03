@@ -1,0 +1,3 @@
+package = "discord"
+category = "connect"
+proprietary = true

@@ -1,0 +1,3 @@
+package = "digikam"
+category = "create"
+component = "org.kde.digikam.desktop"

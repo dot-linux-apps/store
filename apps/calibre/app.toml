@@ -1,0 +1,3 @@
+package = "calibre"
+category = "work"
+component = "calibre-gui.desktop"
