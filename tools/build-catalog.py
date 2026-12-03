@@ -195,7 +195,10 @@ def description(component):
 def screenshots(component):
     shots = []
     for shot in component.findall("screenshots/screenshot"):
+        # An <image> without a type is a source image too (the metainfo style).
         image = shot.find("image[@type='source']")
+        if image is None:
+            image = next((i for i in shot.findall("image") if i.get("type") is None), None)
         if image is None or not (image.text or "").strip():
             continue
         entry = {"url": image.text.strip()}

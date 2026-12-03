@@ -68,6 +68,7 @@ DOT_APPS_XML = """<?xml version="1.0" encoding="utf-8"?>
   <id>ai.example.sheet</id><pkgname>ai.example.sheet</pkgname><name>Sheet</name><summary>Count things</summary>
   <project_license>MIT OR Apache-2.0</project_license>
   <icon type="stock">ai.example.sheet</icon><icon type="cached" width="128" height="128">ai.example.sheet.png</icon>
+  <screenshots><screenshot type="default"><image>https://sheet.example.org/shot.png</image></screenshot></screenshots>
 </component>
 </components>
 """
@@ -241,6 +242,7 @@ class Catalog(unittest.TestCase):
         self.assertEqual((sheet["repo"], sheet["icon"]), ("dot-apps", "icon-sheet.png"))
         self.assertEqual(sheet["summary"], {"en": "Count things", "id": "Menghitung"})
         self.assertFalse(sheet["proprietary"])
+        self.assertEqual([s["url"] for s in sheet["screenshots"]], ["https://sheet.example.org/shot.png"])
         with open(os.path.join(self.out, "icon-sheet.png"), "rb") as f:
             self.assertEqual(f.read(), b"png128")
 
