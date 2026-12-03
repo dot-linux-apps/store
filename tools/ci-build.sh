@@ -6,7 +6,9 @@
 set -euo pipefail
 
 # multilib holds Steam and the 32-bit libraries of games; Arch leaves it off by default.
-sed -i '/^#\[multilib\]$/,/^#Include/ s/^#//' /etc/pacman.conf
+# The container's pacman.conf may not carry the commented section, so add it when missing.
+sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' /etc/pacman.conf
+grep -q '^\[multilib\]' /etc/pacman.conf || printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' >> /etc/pacman.conf
 pacman -Syu --noconfirm --needed archlinux-appstream-data libjxl python >/dev/null
 
 python3 -I tools/test_build_catalog.py
