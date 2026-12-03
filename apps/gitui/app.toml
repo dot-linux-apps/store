@@ -1,0 +1,4 @@
+package = "gitui"
+category = "develop"
+name = { en = "GitUI" }
+summary = { en = "Git in the terminal, fast and keyboard-driven", id = "Git di terminal, cepat dan lewat keyboard" }

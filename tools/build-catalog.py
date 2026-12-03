@@ -4,8 +4,10 @@
     tools/build-catalog.py --appstream DIR --sync DIR --out DIR [--no-convert]
 
 --appstream  the AppStream data of Arch (`archlinux-appstream-data`: /usr/share/swcatalog),
-             with xml/<repo>.xml.gz and icons/<origin>/<size>/<file>.jxl
---sync       pacman's sync databases (/var/lib/pacman/sync: core.db, extra.db, multilib.db)
+             with xml/<repo>.xml.gz and icons/<origin>/<size>/<file>.jxl, plus the
+             collection of dot-apps (dot-apps-appstream.tar.gz, PNG icons) unpacked into it
+--sync       pacman's sync databases (/var/lib/pacman/sync: core.db, extra.db, multilib.db,
+             dot-apps.db)
 --out        where catalog.json and the icons (icon-<app>.png) are written
 --no-convert keep the icons as JPEG XL (icon-<app>.jxl) instead of running `djxl` (tests)
 
@@ -31,7 +33,9 @@ import tarfile
 import tomllib
 import xml.etree.ElementTree as ET
 
-REPOS = ("core", "extra", "multilib")
+# Arch's repositories, then Dot's own repository of developers' packages (dot-linux-apps/packages),
+# whose AppStream collection has the same layout (xml/dot-apps.xml.gz, icons/dot-apps/...).
+REPOS = ("core", "extra", "multilib", "dot-apps")
 LANGS = ("en", "id")
 APP_KEYS = {"package", "category", "component", "proprietary", "name", "summary", "note"}
 TEXT_KEYS = {"name", "summary", "note"}
@@ -75,7 +79,7 @@ def read_sync(sync_dir, problems):
     for repo in REPOS:
         path = os.path.join(sync_dir, f"{repo}.db")
         if not os.path.exists(path):
-            problems.add(path, "missing (multilib must be enabled for Steam and the 32-bit games)")
+            problems.add(path, "missing (enable the repository in pacman.conf and sync)")
             continue
         with tarfile.open(path, "r:*") as db:
             for member in db.getmembers():
@@ -289,7 +293,8 @@ def build(root, appstream_dir, sync_dir, out_dir, convert=True, djxl="djxl"):
         if info is None:
             problems.add(where, f"package `{package}` is not in {', '.join(REPOS)}")
             continue
-        texts = {k: text_table(entry[k], where, k, problems) for k in TEXT_KEYS if k in entry}
+        # English may be left out when AppStream has it (an entry that only adds Indonesian).
+        texts = {k: text_table(entry[k], where, k, problems, required_en=False) for k in TEXT_KEYS if k in entry}
 
         app = {"id": app_id, "package": package, "repo": info["repo"], "category": entry.get("category")}
         chosen = choose_component(where, entry, components.get(package, []), problems)
@@ -315,7 +320,7 @@ def build(root, appstream_dir, sync_dir, out_dir, convert=True, djxl="djxl"):
                 app["desktop_id"] = desktop.strip()
             icon = cached_icon(origin, component)
         else:
-            if not ("name" in texts and "summary" in texts):
+            if not (texts.get("name", {}).get("en") and texts.get("summary", {}).get("en")):
                 if not any(p.startswith(where) for p in problems):
                     problems.add(where, f"`{package}` has no AppStream data: give `name` and `summary`")
                 continue
@@ -375,7 +380,10 @@ def build(root, appstream_dir, sync_dir, out_dir, convert=True, djxl="djxl"):
         if not os.path.isfile(source):
             problems.add(f"apps/{app['id']}", f"icon {source} not found")
             continue
-        if convert:
+        if source.endswith(".png"):
+            target = f"icon-{app['id']}.png"
+            shutil.copyfile(source, os.path.join(out_dir, target))
+        elif convert:
             target = f"icon-{app['id']}.png"
             result = subprocess.run([djxl, source, os.path.join(out_dir, target)], capture_output=True, text=True)
             if result.returncode != 0:

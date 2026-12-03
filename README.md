@@ -13,6 +13,7 @@ that file; installing and updating go through `dot-update`, like the rest of the
 
 ```
 apps/<id>/app.toml     one folder per application
+later/<id>/app.toml    chosen but held back (not read by the builder)
 categories.toml        the categories of the sidebar, in order
 home.toml              the Discover page: featured cards, then rows
 tools/build-catalog.py builds catalog.json and checks everything
@@ -22,18 +23,19 @@ tools/ci-build.sh      what the Catalog workflow runs in an Arch container
 
 ## An application
 
-`apps/gimp/app.toml`:
+`apps/neovim/app.toml` (and the same for any package):
 
 ```toml
-package = "gimp"          # the pacman package
-category = "create"       # an id from categories.toml
-name = { en = "GIMP" }    # optional: replaces AppStream's name
-note = { en = "For retouching photos ...", id = "Untuk merapikan foto ..." }   # optional: Dot's note
+package = "neovim"        # the pacman package
+category = "develop"      # an id from categories.toml
+name = { en = "Neovim" }  # optional: replaces AppStream's name
+summary = { id = "..." }  # optional: adds or replaces a text; English may come from AppStream
+note = { en = "...", id = "..." }   # optional: Dot's note
 ```
 
 | Key | | |
 |---|---|---|
-| `package` | required | The package in core, extra or multilib |
+| `package` | required | The package in core, extra, multilib or dot-apps ([dot-linux-apps/packages](https://github.com/dot-linux-apps/packages): developers' own signed packages, such as the Craft Apps) |
 | `category` | required | One of `categories.toml` |
 | `component` | when the package has several applications | The AppStream id to show (for example `libreoffice-startcenter.desktop`) |
 | `name`, `summary` | optional; required without AppStream data | `{ en = "...", id = "..." }`, replaces AppStream's text |

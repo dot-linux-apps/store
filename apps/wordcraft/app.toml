@@ -1,0 +1,4 @@
+package = "ai.storyteller.wordcraft"
+category = "work"
+summary = { id = "Menulis dan mendesain dokumen; membuka dan menyimpan file Word" }
+note = { en = "An early version: its developer adds features almost every day, so some may still be missing.", id = "Versi awal: pengembangnya menambah fitur hampir setiap hari, jadi beberapa fitur mungkin belum ada." }

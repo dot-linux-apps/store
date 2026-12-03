@@ -1,0 +1,4 @@
+package = "ai.storyteller.pdfcraft"
+category = "work"
+summary = { id = "Membaca, mengatur, menggabung, memisah, dan mengamankan PDF" }
+note = { en = "An early version: its developer adds features almost every day, so some may still be missing.", id = "Versi awal: pengembangnya menambah fitur hampir setiap hari, jadi beberapa fitur mungkin belum ada." }

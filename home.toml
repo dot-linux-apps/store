@@ -1,27 +1,31 @@
 # The Discover page of the store: the large cards first, then the rows, in this order.
 
 [[featured]]
-app = "kdenlive"
-title = { en = "Cut your first film on Dot", id = "Edit film pertamamu di Dot" }
-text = { en = "Kdenlive edits video on a timeline with titles, effects and colour correction, and shares the system's libraries, so nothing extra comes with it.", id = "Kdenlive mengedit video di timeline dengan judul, efek, dan koreksi warna, dan memakai library sistem, jadi tidak ada tambahan yang ikut terpasang." }
+app = "photocraft"
+title = { en = "Photos, layers and PSD files", id = "Foto, layer, dan file PSD" }
+text = { en = "PhotoCraft edits photos and layered PSD documents. Like every Craft App it is a native application with nothing extra to install.", id = "PhotoCraft mengedit foto dan dokumen PSD berlapis. Seperti semua Craft App, ini aplikasi native tanpa tambahan yang ikut terpasang." }
 
 [[featured]]
-app = "libreoffice"
-title = { en = "The office, ready for work", id = "Kantor, siap untuk kerja" }
-text = { en = "Documents, spreadsheets and slides that open the files of other office suites.", id = "Dokumen, spreadsheet, dan presentasi yang bisa membuka berkas dari aplikasi kantor lain." }
+app = "wordcraft"
+title = { en = "Documents that open Word files", id = "Dokumen yang membuka file Word" }
+text = { en = "WordCraft writes and designs documents and opens and saves Word files; GridCraft and DeckCraft do the same for spreadsheets and slides.", id = "WordCraft menulis dan mendesain dokumen serta membuka dan menyimpan file Word; GridCraft dan DeckCraft melakukan hal yang sama untuk spreadsheet dan presentasi." }
 
 [[row]]
-title = { en = "Photo & video", id = "Foto & video" }
-apps = ["gimp", "darktable", "krita", "inkscape", "kdenlive", "obs-studio"]
+title = { en = "Office", id = "Kantor" }
+apps = ["wordcraft", "gridcraft", "deckcraft", "pdfcraft", "nextcloud-client"]
 
 [[row]]
-title = { en = "Essentials for work", id = "Penting untuk kerja" }
-apps = ["libreoffice", "firefox", "thunderbird", "xournalpp", "nextcloud-client", "keepassxc"]
+title = { en = "Photo & design", id = "Foto & desain" }
+apps = ["photocraft", "lightcraft", "vectorcraft", "figcraft", "designcraft", "cadcraft"]
+
+[[row]]
+title = { en = "Video, animation & sound", id = "Video, animasi & suara" }
+apps = ["filmcraft", "effectcraft", "anicraft", "soundcraft", "vlc", "mpv"]
 
 [[row]]
 title = { en = "For developers", id = "Untuk developer" }
-apps = ["code", "zed", "godot", "meld", "dbeaver", "neovim"]
+apps = ["godot", "neovim", "micro", "lazygit", "gitui"]
 
 [[row]]
-title = { en = "Games", id = "Game" }
-apps = ["steam", "lutris", "prismlauncher", "supertuxkart", "0ad", "luanti"]
+title = { en = "Play", id = "Main" }
+apps = ["retroarch", "luanti"]

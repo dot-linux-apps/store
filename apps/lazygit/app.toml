@@ -1,0 +1,4 @@
+package = "lazygit"
+category = "develop"
+name = { en = "lazygit" }
+summary = { en = "A simple terminal interface for Git", id = "Tampilan terminal sederhana untuk Git" }

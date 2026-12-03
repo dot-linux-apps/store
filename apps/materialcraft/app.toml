@@ -1,0 +1,4 @@
+package = "ai.storyteller.materialcraft"
+category = "create"
+summary = { id = "Mendesain material PBR prosedural dengan node" }
+note = { en = "An early version: its developer adds features almost every day, so some may still be missing.", id = "Versi awal: pengembangnya menambah fitur hampir setiap hari, jadi beberapa fitur mungkin belum ada." }

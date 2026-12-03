@@ -1,0 +1,4 @@
+package = "micro"
+category = "develop"
+name = { en = "micro" }
+summary = { en = "A simple text editor for the terminal", id = "Editor teks sederhana untuk terminal" }
